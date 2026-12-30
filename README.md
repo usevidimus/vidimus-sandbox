@@ -14,10 +14,10 @@ The output ends with the address, the sample users and the keys:
 - `maker@example.com`, `checker1@example.com` and `checker2@example.com` all have the password `password`.
 - The project `hello` needs one approval; `payments` needs both checkers.
 
-The keys stay the same until you remove the sandbox's data. To print them again:
+The keys stay the same until you remove the sandbox's data. To print them again, ready to paste:
 
 ```sh
-docker compose logs vidimus
+docker compose logs --no-log-prefix vidimus
 ```
 
 To stop, press `Ctrl-C`. To start from nothing, with new keys:
