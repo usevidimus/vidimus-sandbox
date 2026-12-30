@@ -1,0 +1,28 @@
+{
+  "version": "v0",
+  "key": "quickstart",
+  "action_types": ["payout.create"],
+  "defaults": {
+    "pending_ttl": "48h",
+    "execution_window": "1h",
+    "reason": "required",
+    "reissue": { "window": "15m", "limit": 1 },
+    "break_glass": "forbidden"
+  },
+  "tiers": [
+    {
+      "name": "two-named-approvers",
+      "when": "true",
+      "approvals": {
+        "rules": [
+          {
+            "id": "finance",
+            "count": 2,
+            "from": { "identities": ["checker1@example.com", "checker2@example.com"] }
+          }
+        ],
+        "require_auth": ["oidc"]
+      }
+    }
+  ]
+}

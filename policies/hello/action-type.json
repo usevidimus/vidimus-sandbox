@@ -1,0 +1,6 @@
+{
+  "action_type": "hello.world",
+  "description": "Print a greeting from a terminal once an approver has said yes",
+  "pinned_fields": [],
+  "supersede": "none"
+}

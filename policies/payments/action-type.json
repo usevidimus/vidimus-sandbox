@@ -1,0 +1,13 @@
+{
+  "action_type": "payout.create",
+  "description": "Send a payout to a beneficiary from the treasury console",
+  "pinned_fields": [
+    "/body/amount",
+    "/body/currency",
+    "/body/beneficiary/name",
+    "/body/beneficiary/account",
+    "/body/reference",
+    "/body/scheduled_for"
+  ],
+  "supersede": "none"
+}

@@ -1,0 +1,22 @@
+{
+  "version": "v0",
+  "key": "hello-world",
+  "action_types": ["hello.world"],
+  "defaults": {
+    "pending_ttl": "1h",
+    "execution_window": "15m",
+    "reason": "required",
+    "reissue": { "window": "15m", "limit": 0 },
+    "break_glass": "forbidden"
+  },
+  "tiers": [
+    {
+      "name": "anyone",
+      "when": "true",
+      "approvals": {
+        "use": ["one-approver"],
+        "require_auth": ["oidc"]
+      }
+    }
+  ]
+}

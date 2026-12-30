@@ -1,0 +1,54 @@
+# A Vidimus sandbox for local development: Postgres, a sign-in provider with
+# sample users, and the server with sample projects. Nothing here is for production.
+name: vidimus-sandbox
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: vidimus
+      POSTGRES_PASSWORD: vidimus
+      POSTGRES_DB: vidimus
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U vidimus']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+  # Dex publishes the server's port too: the server shares this container's
+  # network, so the browser and the server reach Dex at the same address.
+  dex:
+    image: ghcr.io/dexidp/dex:v2.46.1
+    command: ['dex', 'serve', '/etc/dex/config.yaml']
+    ports:
+      - '127.0.0.1:5556:5556'
+      - '127.0.0.1:8080:8080'
+    volumes:
+      - ./dex.yaml:/etc/dex/config.yaml:ro
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:5556/dex/healthz']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  vidimus:
+    build: .
+    network_mode: service:dex
+    depends_on:
+      postgres: { condition: service_healthy }
+      dex: { condition: service_healthy }
+    environment:
+      VIDIMUS_DATABASE_URL: postgres://vidimus:vidimus@postgres:5432/vidimus?sslmode=disable
+      VIDIMUS_PUBLIC_URL: http://127.0.0.1:8080
+    volumes:
+      - state:/var/lib/sandbox
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:8080/healthz']
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
+volumes:
+  pgdata:
+  state:

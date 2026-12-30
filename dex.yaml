@@ -1,0 +1,38 @@
+# Dex for the sandbox: four fixed users whose password is "password".
+# Local development only; never point a real installation at this file.
+issuer: http://127.0.0.1:5556/dex
+storage:
+  type: memory
+web:
+  http: 0.0.0.0:5556
+oauth2:
+  skipApprovalScreen: true
+staticClients:
+  - id: vidimus-ui
+    name: Vidimus checker UI
+    secret: vidimus-dev-secret
+    redirectURIs:
+      - http://127.0.0.1:8080/ui/oidc/callback
+  - id: vidimus-cli
+    name: Vidimus CLI
+    public: true
+    redirectURIs:
+      - /dex/device/callback
+enablePasswordDB: true
+staticPasswords:
+  - email: maker@example.com
+    username: maker
+    userID: 7b1f9f5a-0001-4c8b-9f0e-000000000001
+    hash: "$2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W"
+  - email: checker1@example.com
+    username: checker1
+    userID: 7b1f9f5a-0002-4c8b-9f0e-000000000002
+    hash: "$2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W"
+  - email: checker2@example.com
+    username: checker2
+    userID: 7b1f9f5a-0003-4c8b-9f0e-000000000003
+    hash: "$2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W"
+  - email: admin@example.com
+    username: admin
+    userID: 7b1f9f5a-0004-4c8b-9f0e-000000000004
+    hash: "$2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W"
